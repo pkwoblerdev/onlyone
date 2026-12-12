@@ -1,0 +1,301 @@
+{
+  "dir": "D:\\1code\\releases\\1.5.0-public\\source",
+  "filesScanned": 1208,
+  "total": 1264,
+  "rules": [
+    {
+      "id": "win-user-path",
+      "label": "путь Windows с именем пользователя",
+      "severity": "review",
+      "mask": "path",
+      "count": 27,
+      "files": [
+        "scripts/scan-public-export.cjs",
+        "tests/run-project-lessons-ui.cjs",
+        "tests/test-agent-browser-view.cjs",
+        "tests/test-cli-7-5.cjs",
+        "tests/test-command-guard.cjs",
+        "tests/test-ffmpeg-tools.cjs",
+        "tests/test-plugins-secrets.cjs",
+        "tests/test-project-lessons.cjs",
+        "tests/test-projects.cjs",
+        "tests/test-redact-secrets.cjs",
+        "tests/test-security-encryption-audit.cjs",
+        "tests/test-universal-sandbox.cjs",
+        "tests/test-workspace-crate.cjs",
+        "tools/safety/playwright/README.md"
+      ],
+      "samples": [
+        {
+          "file": "scripts/scan-public-export.cjs",
+          "line": 117,
+          "value": "C:\\\\Users\\\\alice"
+        },
+        {
+          "file": "tests/run-project-lessons-ui.cjs",
+          "line": 38,
+          "value": "C:/Users/<имя>"
+        },
+        {
+          "file": "tests/test-agent-browser-view.cjs",
+          "line": 841,
+          "value": "C:/Users/<имя>"
+        },
+        {
+          "file": "tests/test-cli-7-5.cjs",
+          "line": 345,
+          "value": "C:/Users/<имя>"
+        },
+        {
+          "file": "tests/test-command-guard.cjs",
+          "line": 11,
+          "value": "C:/Users/<имя>"
+        }
+      ]
+    },
+    {
+      "id": "drive-path",
+      "label": "абсолютный путь с буквой диска",
+      "severity": "review",
+      "mask": "path",
+      "count": 287,
+      "files": [
+        "README.md",
+        "docs/CLI.md",
+        "scripts/export-public.cjs",
+        "scripts/quality-bench/LIVE-BASELINE.md",
+        "scripts/quality-bench/README.md",
+        "scripts/quality-bench/aa.cjs",
+        "scripts/scan-public-export.cjs",
+        "src/main/attachments.cjs",
+        "src/main/custom-tools-runtime.js",
+        "src/main/ffmpeg-tools.js",
+        "src/main/main.js",
+        "src/renderer/app.js",
+        "tests/audit-design.cjs",
+        "tests/retired/chat-context-smoke-renderer.js",
+        "tests/retired/test-chat-context.cjs",
+        "tests/run-browser-panel-ui.cjs",
+        "tests/run-installed-cli-package.cjs",
+        "tests/run-os-real-cdp.cjs",
+        "tests/run-project-lessons-ui.cjs",
+        "tests/stress-agent.cjs",
+        "tests/test-agent-browser-frame-fence.cjs",
+        "tests/test-agent-browser-grants.cjs",
+        "tests/test-agent-browser-view.cjs",
+        "tests/test-agent-browser.cjs",
+        "tests/test-agent-interact.cjs",
+        "tests/test-assignment-files.cjs",
+        "tests/test-browser-model.cjs",
+        "tests/test-bulk-key-loss.cjs",
+        "tests/test-cli-7-5.cjs",
+        "tests/test-cli-path.cjs",
+        "tests/test-command-guard-cd.cjs",
+        "tests/test-command-guard.cjs",
+        "tests/test-command-rules-quotes.cjs",
+        "tests/test-command-rules.cjs",
+        "tests/test-desk-agent.cjs",
+        "tests/test-desk-live.cjs",
+        "tests/test-desk-package.cjs",
+        "tests/test-desk-process-slots.cjs",
+        "tests/test-desk-process.cjs",
+        "tests/test-desk-recover.cjs",
+        "tests/test-desk-service.cjs",
+        "tests/test-env-hooks-packaged.cjs",
+        "tests/test-fake-tool-calls.cjs",
+        "tests/test-ffmpeg-tools.cjs",
+        "tests/test-folder-menu.cjs",
+        "tests/test-folders-told.cjs",
+        "tests/test-fork-proposal.cjs",
+        "tests/test-harness-audit.cjs",
+        "tests/test-harness-profile.cjs",
+        "tests/test-in-thought-vision.cjs",
+        "tests/test-mobile-hold.cjs",
+        "tests/test-mods-project-skills.cjs",
+        "tests/test-mods-v2.cjs",
+        "tests/test-mods.cjs",
+        "tests/test-own-sandbox-win.cjs",
+        "tests/test-panel-browser.cjs",
+        "tests/test-plugins-manifest.cjs",
+        "tests/test-plugins-secrets.cjs",
+        "tests/test-profile-notice-module.cjs",
+        "tests/test-project-lessons.cjs",
+        "tests/test-project-tools.cjs",
+        "tests/test-projects.cjs",
+        "tests/test-prompt-cache-stability.cjs",
+        "tests/test-provider-openai-stub.cjs",
+        "tests/test-rea-zone6-fixes.cjs",
+        "tests/test-redact-secrets.cjs",
+        "tests/test-run-command-stop-wiring.cjs",
+        "tests/test-security-encryption-audit.cjs",
+        "tests/test-self-improvement.cjs",
+        "tests/test-solo-and-paths.cjs",
+        "tests/test-ultra-workspace-renderer.cjs",
+        "tests/test-universal-sandbox.cjs",
+        "tests/test-web-fetch-auto-refusal.cjs",
+        "tests/test-web-fetch.cjs",
+        "tests/test-workspace-crate.cjs",
+        "tests/test-workspace-roots.cjs",
+        "tools/rust/onlyone-fs/src/repomap.rs",
+        "tools/rust/onlyone-fs/src/search.rs",
+        "tools/safety/playwright/README.md",
+        "tools/sandbox/win-appcontainer.cjs",
+        "tools/sandbox/win-job.cjs"
+      ],
+      "samples": [
+        {
+          "file": "README.md",
+          "line": 47,
+          "value": "D:\\Projects\\My"
+        },
+        {
+          "file": "README.md",
+          "line": 48,
+          "value": "D:\\Projects\\My"
+        },
+        {
+          "file": "README.md",
+          "line": 70,
+          "value": "C:\\Apps\\onlyone\\resources\\cli\\onlyone.cmd"
+        },
+        {
+          "file": "docs/CLI.md",
+          "line": 28,
+          "value": "C:\\Path\\To\\onlyone\\resources\\cli\\onlyone.cmd"
+        },
+        {
+          "file": "docs/CLI.md",
+          "line": 82,
+          "value": "D:\\Projects\\web-client"
+        }
+      ]
+    },
+    {
+      "id": "unix-home",
+      "label": "домашний путь Unix",
+      "severity": "review",
+      "mask": "path",
+      "count": 12,
+      "files": [
+        "tests/providers-tab-renderer.js",
+        "tests/run-project-lessons-ui.cjs",
+        "tests/test-agent-browser-view.cjs",
+        "tests/test-cli-7-5.cjs",
+        "tests/test-command-guard.cjs",
+        "tests/test-project-lessons.cjs",
+        "tests/test-projects.cjs",
+        "tests/test-workspace-crate.cjs"
+      ],
+      "samples": [
+        {
+          "file": "tests/providers-tab-renderer.js",
+          "line": 102,
+          "value": "/home/v1"
+        },
+        {
+          "file": "tests/run-project-lessons-ui.cjs",
+          "line": 38,
+          "value": "/Users/<имя>"
+        },
+        {
+          "file": "tests/test-agent-browser-view.cjs",
+          "line": 841,
+          "value": "/Users/<имя>"
+        },
+        {
+          "file": "tests/test-cli-7-5.cjs",
+          "line": 345,
+          "value": "/Users/<имя>"
+        },
+        {
+          "file": "tests/test-command-guard.cjs",
+          "line": 11,
+          "value": "/Users/<имя>"
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "label": "адрес почты",
+      "severity": "review",
+      "mask": "email",
+      "count": 158,
+      "files": [
+        "LICENSES/runtime-additional-notices.md",
+        "LICENSES/runtime-updated-notices.md",
+        "THIRD-PARTY-NOTICES.md",
+        "docs/THIRD-PARTY-NOTICES.md",
+        "tests/test-provider-catalog.cjs",
+        "tests/test-provider-custom-wiring.cjs",
+        "tests/test-provider-openai-stub.cjs",
+        "tests/test-provider-profiles.cjs",
+        "tests/test-subscription-oauth.cjs",
+        "tests/test-web-fetch.cjs"
+      ],
+      "samples": [
+        {
+          "file": "LICENSES/runtime-additional-notices.md",
+          "line": 154,
+          "value": "<почта>@gmail.com"
+        },
+        {
+          "file": "LICENSES/runtime-updated-notices.md",
+          "line": 68,
+          "value": "<почта>@jongleberry.com"
+        },
+        {
+          "file": "LICENSES/runtime-updated-notices.md",
+          "line": 69,
+          "value": "<почта>@somethingdoug.com"
+        },
+        {
+          "file": "THIRD-PARTY-NOTICES.md",
+          "line": 64,
+          "value": "<почта>@jongleberry.com"
+        },
+        {
+          "file": "THIRD-PARTY-NOTICES.md",
+          "line": 70,
+          "value": "<почта>@jongleberry.com"
+        }
+      ]
+    },
+    {
+      "id": "worktree-path",
+      "label": "путь рабочего дерева",
+      "severity": "review",
+      "mask": "path",
+      "count": 4,
+      "files": [
+        ".gitignore",
+        "scripts/export-public.cjs",
+        "scripts/remove-worktree.cjs",
+        "tests/test-export-public-safety.cjs"
+      ],
+      "samples": [
+        {
+          "file": ".gitignore",
+          "line": 38,
+          "value": "worktrees/"
+        },
+        {
+          "file": "scripts/export-public.cjs",
+          "line": 343,
+          "value": "/worktrees/"
+        },
+        {
+          "file": "scripts/remove-worktree.cjs",
+          "line": 20,
+          "value": " worktrees/"
+        },
+        {
+          "file": "tests/test-export-public-safety.cjs",
+          "line": 281,
+          "value": "/worktrees/"
+        }
+      ]
+    }
+  ],
+  "clean": false,
+  "blocking": false
+}

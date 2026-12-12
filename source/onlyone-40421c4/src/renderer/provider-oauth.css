@@ -1,0 +1,3 @@
+.oauth-actions, #providerOAuthGroup .oauth-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+#providerOAuthGroup .section-badge.ok { color: var(--ok, #3fb950); border-color: var(--ok, #3fb950); }
+#providerOAuthGroup .section-badge.warn { color: var(--warn, #d29922); border-color: var(--warn, #d29922); }

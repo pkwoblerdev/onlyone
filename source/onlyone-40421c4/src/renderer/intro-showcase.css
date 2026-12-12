@@ -1,0 +1,181 @@
+/* Пример в собственном диалоге, без влияния на ленту, настройки и тему. */
+#introShowcase {
+  box-sizing: border-box;
+  width: min(856px, calc(100% - 24px));
+  height: min(564px, calc(100% - 24px));
+  container: isv / size;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  font: 400 var(--fs-ui)/20px var(--font-ui);
+  text-align: left;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+#introShowcase[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+#introShowcase::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
+#introShowcase [hidden] { display: none !important; }
+#introShowcase :is(button, h1, p) { margin: 0; font-family: inherit; }
+#introShowcase button {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: var(--fs-ui); font-weight: 500; line-height: 20px;
+  min-height: 36px; border: 1px solid transparent; border-radius: var(--r-sm);
+  padding: var(--s2) var(--s4); cursor: pointer; color: var(--ink-2);
+  background: transparent; gap: var(--s2);
+  transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+#introShowcase button:hover { color: var(--ink); background: var(--bg-hover); }
+#introShowcase button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+#introShowcase .isv-primary { background: var(--accent); color: var(--on-accent); font-weight: var(--fw-head); }
+#introShowcase .isv-primary:hover { background: var(--accent-hover); color: var(--on-accent); }
+#introShowcase :is(.isv-head, .isv-foot, .isv-actions, .isv-controls) { display: flex; align-items: center; gap: var(--s3); }
+#introShowcase .isv-head { padding: var(--s6) var(--s8); }
+#introShowcase #isvTitle {
+  min-width: 0; padding: 0; font-weight: var(--fw-head); font-size: var(--fs-h1);
+  line-height: 32px; text-wrap: balance; outline: none;
+}
+#introShowcase .isv-version { min-width: 0; margin-left: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink-3); }
+#introShowcase .isv-mark { width: 28px; height: 28px; flex: none; display: block; }
+#introShowcase .isv-mark svg { display: block; width: 100%; height: 100%; }
+#introShowcase .isv-stage {
+  margin-inline: var(--s6); overflow: auto; overscroll-behavior: contain; border-radius: var(--r-md);
+  background: radial-gradient(ellipse 52% 105% at 76% 45%, var(--accent-soft), transparent), var(--bg-sunken);
+}
+#introShowcase .isv-story {
+  display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  height: 100%; min-height: 256px;
+  isolation: isolate;
+}
+#introShowcase .isv-thread {
+  min-width: 0; padding: var(--s6) var(--s3) var(--s6) var(--s10);
+  display: flex; flex-direction: column; justify-content: center; gap: var(--s6);
+  font-size: var(--fs-body); line-height: 24px;
+}
+#introShowcase .isv-request {
+  position: relative; align-self: flex-end; width: fit-content; max-width: min(100%, 296px);
+  padding: var(--s3) var(--s4); border-radius: var(--r-lg);
+  color: var(--user-bubble-text); background: var(--user-bubble);
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+#introShowcase .isv-caret { position: relative; opacity: 0; }
+#introShowcase .isv-caret::before { content: ""; position: absolute; inset: 0 auto 0 var(--s-half); border-left: 2px solid var(--accent); }
+#introShowcase .isv-result { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--s4) var(--s3); }
+#introShowcase .isv-result .isv-mark { width: 20px; height: 20px; margin-top: var(--s-half); }
+#introShowcase .isv-result p { text-wrap: pretty; overflow-wrap: anywhere; }
+#introShowcase .isv-preview {
+  justify-self: start; grid-column: 2; padding-inline: var(--s3); border-color: var(--line-field);
+  color: var(--ink); border-radius: var(--r-sm); text-align: left;
+}
+#introShowcase .isv-preview[aria-expanded="true"] { border-color: var(--line-strong); color: var(--ink-2); }
+#introShowcase button svg { width: 18px; height: 18px; flex: none; }
+#introShowcase .isv-art {
+  position: relative; margin: var(--s6) var(--s6) var(--s6) var(--s2);
+  display: grid; place-items: center; container-type: size;
+}
+#introShowcase #isvCover {
+  width: min(100cqw, 80cqh); aspect-ratio: 4 / 5; border-radius: var(--s-half);
+  overflow: hidden; box-shadow: var(--shadow-composer); transform-origin: 50% 50%;
+}
+#introShowcase .isv-poster {
+  --isv-paper: color-mix(in srgb, var(--spark) 7%, var(--cv-soft));
+  --isv-sunset: color-mix(in srgb, var(--spark) 39%, var(--viz-out));
+  display: block; width: 100%; height: 100%; color: var(--cv-ink); fill: currentColor;
+  font: var(--fw-head) var(--fs-body)/1 var(--font-ui);
+}
+#introShowcase .isv-type { font-size: 56px; }
+#introShowcase .isv-foot { padding: var(--s5) var(--s6); }
+#introShowcase .isv-controls { gap: var(--s2); }
+#introShowcase .isv-controls button { border-radius: var(--r-pill); width: 36px; height: 36px; padding: 0; }
+#introShowcase .isv-controls path { display: none; }
+#introShowcase[data-playback="playing"] .isv-stop,
+#introShowcase[data-playback="paused"] .isv-play,
+#introShowcase[data-playback="done"] .isv-replay { display: block; }
+#introShowcase .isv-duration { width: 84px; border-radius: var(--r-pill); background: var(--line-strong); overflow: hidden; }
+#introShowcase .isv-duration div { height: 3px; background: var(--accent); transform-origin: left center; }
+#introShowcase #isvNote { color: var(--ink-3); font-size: var(--fs-cap); line-height: 16px; }
+#introShowcase .isv-actions { margin-left: auto; flex: none; gap: var(--s1); }
+/* Учитываем реальный размер диалога, в том числе при масштабировании окна. */
+@container isv (width < 760px) or (height < 490px) {
+  #introShowcase .isv-head, #introShowcase .isv-foot { padding: var(--s4); }
+  #introShowcase .isv-stage { margin-inline: var(--s4); }
+  #introShowcase .isv-thread { padding-inline: var(--s5) var(--s2); }
+  #introShowcase .isv-art { margin: var(--s4); }
+  #introShowcase .isv-duration { width: 48px; }
+}
+@container isv (width < 650px) or (height < 440px) {
+  #introShowcase .isv-head, #introShowcase .isv-foot { padding: var(--s3); gap: var(--s2); }
+  #introShowcase .isv-stage { margin-inline: var(--s3); }
+  #introShowcase #isvTitle { font-size: var(--fs-h2); line-height: 24px; }
+  #introShowcase .isv-mark { width: 22px; height: 22px; }
+  #introShowcase .isv-duration { display: none; }
+  #introShowcase .isv-thread { padding: var(--s3); gap: var(--s4); font-size: var(--fs-ui); line-height: 20px; }
+  #introShowcase .isv-result { gap: var(--s2); }
+  #introShowcase .isv-result .isv-mark { margin-top: 0; }
+  #introShowcase .isv-actions button { padding-inline: var(--s2); }
+  #introShowcase .isv-story { min-height: 220px; }
+  #introShowcase .isv-preview { grid-column: 1 / -1; min-height: 32px; padding: var(--s1) var(--s2); }
+}
+@container isv (width < 512px) {
+  #introShowcase .isv-foot { display: grid; grid-template-columns: auto 1fr; gap: var(--s1); }
+  #introShowcase #isvNote { grid-row: 1; grid-column: 1 / -1; }
+  #introShowcase .isv-actions { grid-column: 2; }
+}
+@container isv (height < 360px) {
+  #introShowcase .isv-head, #introShowcase .isv-foot { padding-block: var(--s2); }
+  #introShowcase .isv-thread { padding: var(--s2); gap: var(--s2); font-size: var(--fs-cap); line-height: 16px; }
+  #introShowcase .isv-request { padding: var(--s2) var(--s3); border-radius: var(--r-md); }
+  #introShowcase .isv-story { min-height: 154px; grid-template-columns: 1.28fr 1fr; }
+  #introShowcase .isv-art { margin: var(--s2); }
+  #introShowcase .isv-result { grid-template-columns: 16px 1fr; }
+  #introShowcase .isv-result .isv-mark { width: 16px; height: 16px; }
+  #introShowcase .isv-preview { font-size: var(--fs-cap); gap: var(--s1); }
+}
+@container isv (width < 386px) or ((width < 512px) and (height >= 390px)) {
+  #introShowcase .isv-story { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(140px, 1fr); }
+  #introShowcase .isv-art { margin-top: 0; }
+  #introShowcase .isv-actions button { font-size: var(--fs-cap); padding-inline: var(--s1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #introShowcase, #introShowcase * { animation: none !important; transition: none !important; }
+  #introShowcase button:active { transform: none !important; }
+}
+@media (forced-colors: active) {
+  #introShowcase, #introShowcase button { border: 1px solid CanvasText; }
+  #introShowcase .isv-poster { forced-color-adjust: none; }
+  #introShowcase .isv-duration div { background: Highlight; }
+  #introShowcase button:focus-visible { outline-color: Highlight; }
+}
+
+/* Существующий профиль: без затемнения и без перекрытия поля сообщения. */
+#introInvite {
+  display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0;
+  margin-right: var(--s3); border-radius: var(--r-pill); background: var(--bg-hover);
+  color: var(--ink-2); -webkit-app-region: no-drag;
+}
+body > #introInvite { position: fixed; top: var(--s2); right: var(--s2); z-index: 100; }
+#introInvite button {
+  display: inline-flex; justify-content: center; align-items: center; padding: 0;
+  border-radius: var(--r-pill); height: 28px; color: var(--ink-3);
+  font: 500 var(--fs-cap)/16px var(--font-ui); -webkit-app-region: no-drag;
+}
+#introInvite button:first-child { color: var(--ink); min-width: 0; gap: var(--s2); padding-inline: var(--s3) var(--s2); }
+#introInvite button:first-child::before {
+  content: ""; height: 6px; width: 6px; border-radius: 50%; flex: none; background: var(--accent);
+}
+#introInvite span { min-width: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+#introInvite button:last-child { flex: 0 0 28px; }
+#introInvite button:hover { color: var(--ink); background: var(--bg-active); }
+#introInvite button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  #introInvite button { transform: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  #introInvite button { border: 1px solid CanvasText; }
+  #introInvite button:focus-visible { outline-color: Highlight; }
+}

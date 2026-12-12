@@ -1,0 +1,12 @@
+.ws { margin-top: 2px; }
+.ws-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ws-row .row-t { line-height: 1.45; }
+.ws-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; color: var(--text-muted); font-size: 12px; }
+.ws-kind { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; color: var(--text-soft); }
+.ws-kind[data-kind="command"] { border-color: var(--ok, #3fb950); color: var(--ok, #3fb950); }
+.ws-kind[data-kind="pitfall"] { border-color: var(--warn, #d29922); color: var(--warn, #d29922); }
+.ws-kind[data-kind="convention"] { border-color: var(--accent, #58a6ff); color: var(--accent, #58a6ff); }
+.ws-pin.on { color: var(--accent, #58a6ff); }
+.ws-form { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md, 10px); background: var(--bg-soft, transparent); margin-bottom: 10px; }
+.ws-form-row { display: flex; gap: 8px; align-items: center; }
+.ws-form-row .field { flex: 1; }
