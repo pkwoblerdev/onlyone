@@ -6,133 +6,109 @@
 
 ## What you can do
 
-- Work with an agent in a project folder and review its changes.
-- Use the Design workspace to work on interfaces and previews.
+- Work with an adaptive coding agent (`thin` / `balanced` / `guided` profiles), prompt-cache stability, sandboxed `Code Mode RW` with atomic rollback, and structured change review.
+- Use the **Design** workspace for interfaces and live previews, plus **Desk**, **Mods** (reusable UI blocks and templates), and optional **Plugins**.
 - Run supported tasks from the Windows command line; see the [CLI guide](docs/CLI.md).
-- Connect configured external AI services and MCP tools.
+- Connect configured external AI services and MCP tools with encrypted local credential storage and verified per-attempt token accounting.
 - Work in Russian or English and choose a light or dark theme.
 
 Available capabilities depend on the selected service, permissions and settings. External services can have separate requirements, limits and charges.
 
 ## Project development
 
-onlyone is still growing. The current version is an early step, and there is plenty more we want to build, improve and learn from the people using it.
+onlyone is actively developed. Our priorities include stability, local data durability, lower token overhead, security and clear verification boundaries. Update delivery through GitHub Releases is included for installed Windows builds; code signing and clean-VM cross-version upgrade verification remain part of the release gate.
 
-Our priorities include improving stability and performance, making the application easier to use, strengthening security and privacy, and expanding documentation and testing. Update delivery through GitHub Releases is included for installed Windows builds starting in 1.3.39; code signing and clean-system upgrade verification remain future work. These are directions for future work, not promises of features or release dates.
-
-Feedback, issue reports and contributions can help shape the project. Please read the [contribution guide](docs/CONTRIBUTING.md) before opening a pull request.
+Feedback, issue reports and contributions help shape the project. Please read the [contribution guide](docs/CONTRIBUTING.md) before opening a pull request.
 
 ## Download
 
-Installers and portable builds, when published, appear in [Releases](https://github.com/pkwoblerdev/onlyone/releases). The executable files are uploaded separately and are not included in the Git source tree.
+Installers and portable builds, when published, appear in [Releases](https://github.com/pkwoblerdev/onlyone/releases). Executable files are built via Windows CI and uploaded separately; they are not committed to the Git source tree.
 
-Version 1.3.39 is a release candidate. Its Windows builds are unsigned. The [release status](docs/RELEASE-STATUS.md) records the checks completed and the remaining limitations, including clean Windows installation and live cross-release upgrade testing. Installed Windows builds check [GitHub Releases](https://github.com/pkwoblerdev/onlyone/releases) when automatic updates are enabled in settings (see [GitHub updates](docs/GITHUB-UPDATES.md)); portable builds update manually, and the packaged remote-control relay remains disabled.
+Version **1.5.0** (`40421c4`) is currently staged as a source candidate awaiting independent Windows CI packaging (`attest-rust-only` → `package-approved`) and clean-Windows upgrade/rollback testing from `v1.3.43`. See the [release status](docs/RELEASE-STATUS.md) and [GitHub updates guide](docs/GITHUB-UPDATES.md).
 
-## Run from source
+## Running from source
 
-On Windows, install Node.js and npm, then run from the repository root:
+Install Node.js 24+ and npm, open PowerShell in the repository root, and run:
 
 ```powershell
-cd source/onlyone-e3a9d0f
+cd source/onlyone-40421c4
 npm ci
 npm run dev
 ```
 
-To run the test suite from the same directory, use `npm test`. Some checks open application windows and may require a suitable Windows environment. A skipped test is not a passed test.
+To run the test suite from the same folder, use `npm test`. Some checks open Electron windows and require a Windows desktop session. A skipped test is never treated as passed.
 
-## How onlyone handles your data
+## How the app handles your data
 
-The application runs on your computer. When you use an external service, your request, conversation context and relevant project content may be sent to that service. Depending on permissions, tools can read or change files and run commands. Review actions, protect credentials and keep backups. See the [privacy information](PRIVACY.md) for details.
+The application runs locally on your computer (`%APPDATA%\onlyone`, migrating legacy `%APPDATA%\1code` profiles safely without deleting data). When you use an external AI provider, your request, conversation context and relevant project content may be sent to that service. Review actions, protect credentials and keep backups. See [PRIVACY.md](PRIVACY.md) for details.
 
 ## Repository structure
 
 | Path | Contents |
 | --- | --- |
-| [`source/`](source/) | Application source, tests and build scripts. The 1.3.39 candidate is in `source/onlyone-e3a9d0f/`. |
-| [`docs/`](docs/) | Guides, contribution rules, security information and release status. |
-| [`releases/`](releases/) | Information and manifests for builds; download published files from GitHub Releases. |
-| [`LICENSES/`](LICENSES/) | License texts and notices for included components. |
+| [`source/`](source/) | Application source, tests and build scripts. The **1.5.0** candidate is in `source/onlyone-40421c4/`. |
+| [`docs/`](docs/) | Guides, provider contracts, contribution rules, security information and release status. |
+| [`releases/`](releases/) | Candidate metadata and release notes; download published binaries from GitHub Releases. |
+| [`LICENSES/`](LICENSES/) | License texts and notices for included npm, font, vendor and Rust components. |
+| [`.github/workflows/`](.github/workflows/) | Two-job Windows release build workflow with mandatory Rust SHA-256 approval. |
 | [`README.md`](README.md) | Project overview and setup instructions. |
-| [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) | Project license and accompanying notices. |
+| [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) | Project license (`Apache-2.0`) and accompanying notices. |
 | [`PRIVACY.md`](PRIVACY.md), [`TERMS.md`](TERMS.md), [`SECURITY.md`](SECURITY.md) | Privacy, usage and security information. |
-| [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) | Notices for third-party components and materials. |
-| [`.gitignore`](.gitignore) | Files Git should normally leave out of the repository. |
+| [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) | Complete third-party notices including desktop npm packages and locked Rust crates. |
 
 ## Project documents
 
 - [Contributing and repository rules](docs/CONTRIBUTING.md)
-- [Security and vulnerability reporting](SECURITY.md) — a verified private reporting channel has not been established yet.
+- [Security and vulnerability reporting](SECURITY.md)
 - [Usage and licenses](TERMS.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
-- [Release status](docs/RELEASE-STATUS.md) · [Command-line guide](docs/CLI.md)
+- [Release status](docs/RELEASE-STATUS.md) · [Provider contracts](docs/PROVIDER-CONTRACTS.md) · [Command-line guide](docs/CLI.md)
 
-The project source is available under the [Apache License 2.0](LICENSE), where applicable. Third-party materials have their own notices and licenses.
+The project source is available under the [Apache License 2.0](LICENSE), where applicable. Third-party materials retain their own notices and licenses.
 
 ---
 
 <a id="русский"></a>
 ## Русский
 
-**onlyone** — рабочее пространство для Windows, которое помогает работать над программами с ИИ. Откройте папку проекта, поставьте агенту задачу и проверяйте файлы и команды, с которыми он работает.
+**onlyone** — настольное рабочее пространство для Windows, которое помогает работать над программами с ИИ. Откройте папку проекта, поставьте агенту задачу и проверяйте файлы и команды, с которыми он работает.
 
 ### Возможности
 
-- Работа агента с файлами проекта и просмотр изменений.
-- Пространство Design для работы с интерфейсами и предпросмотра.
+- Адаптивный агентный цикл (профили `thin` / `balanced` / `guided`), стабильный префиксный кэш, песочница `Code Mode RW` с атомарным откатом и обзор изменений.
+- Пространство **Design** для интерфейсов и живого предпросмотра, а также **Desk**, **Mods** (блоки и шаблоны) и опциональные **Plugins**.
 - Задачи через командную строку Windows — подробнее в [руководстве CLI](docs/CLI.md).
-- Подключение внешних сервисов ИИ и инструментов MCP.
+- Подключение внешних ИИ-провайдеров и инструментов MCP с локальным шифрованием данных и честным попопыточным учётом токенов.
 - Русский и английский языки, светлая и тёмная темы.
 
 Доступные возможности зависят от выбранного сервиса, разрешений и настроек. У внешних сервисов могут быть свои условия, ограничения и стоимость.
 
-### Развитие проекта
-
-onlyone ещё развивается. Текущая версия — только первый шаг: впереди много идей и целей, над которыми мы хотим работать вместе с пользователями.
-
-Среди наших приоритетов — стабильность и производительность, удобство приложения, безопасность и конфиденциальность, документация и тестирование. Начиная с 1.3.39, для установленной Windows-версии добавлена доставка обновлений через GitHub Releases; цифровая подпись сборок и проверка обновления на чистой системе остаются задачами следующих этапов. Это направления дальнейшей работы, а не обещания конкретных функций или сроков.
-
-Отзывы, сообщения об ошибках и участие в разработке помогут нам двигаться дальше. Перед отправкой изменений ознакомьтесь с [правилами участия](docs/CONTRIBUTING.md).
-
 ### Скачать
 
-Установщик и portable-версия, когда они опубликованы, находятся в разделе [Releases](https://github.com/pkwoblerdev/onlyone/releases). Исполняемые файлы загружаются отдельно и не входят в Git-репозиторий исходников.
+Установщик и portable-версия после публикации находятся в разделе [Releases](https://github.com/pkwoblerdev/onlyone/releases). Исполняемые файлы не хранятся в Git-репозитории.
 
-Версия 1.3.39 — кандидат выпуска; её сборки для Windows не подписаны. Завершённые проверки и оставшиеся ограничения, в том числе проверка установки на чистой Windows и живого обновления между опубликованными выпусками, описаны в [статусе выпуска](docs/RELEASE-STATUS.md). Установленная Windows-версия проверяет [GitHub Releases](https://github.com/pkwoblerdev/onlyone/releases) при включённых автообновлениях в настройках (см. [обновления через GitHub](docs/GITHUB-UPDATES.md)); portable-версия обновляется вручную, а встроенный сервер удалённого управления остаётся отключённым.
+Версия **1.5.0** (`40421c4`) подготовлена как чистый исходный кандидат перед защищённой сборкой в Windows CI (`attest-rust-only` → `package-approved`) и проверкой установки/обновления с `v1.3.43` и отката на чистой Windows. Подробности и ограничения — в [статусе выпуска](docs/RELEASE-STATUS.md) и [инструкции по обновлениям](docs/GITHUB-UPDATES.md).
 
 ### Запуск из исходников
 
-Установите Node.js и npm, откройте PowerShell в корне репозитория и выполните:
+Установите Node.js 24+ и npm, откройте PowerShell в корне репозитория и выполните:
 
 ```powershell
-cd source/onlyone-e3a9d0f
+cd source/onlyone-40421c4
 npm ci
 npm run dev
 ```
 
-Для запуска тестов в этой же папке используйте `npm test`. Некоторые проверки открывают окна приложения и требуют подходящего окружения Windows. Пропущенный тест не считается пройденным.
-
-### Данные и безопасность
-
-Приложение работает на вашем компьютере. При использовании внешнего сервиса ему могут передаваться запрос, контекст переписки и относящиеся к задаче данные проекта. В зависимости от разрешений инструменты могут читать и менять файлы и выполнять команды. Проверяйте действия, защищайте ключи и сохраняйте резервные копии. Подробнее — в [информации о конфиденциальности](PRIVACY.md).
+Для запуска тестов в этой же папке используйте `npm test`. Некоторые проверки открывают окна Electron и требуют сеанс Windows. Пропущенный тест не считается пройденным.
 
 ### Структура репозитория
 
 | Путь | Что внутри |
 | --- | --- |
-| [`source/`](source/) | Исходники приложения, тесты и скрипты сборки. Кандидат 1.3.39 находится в `source/onlyone-e3a9d0f/`. |
-| [`docs/`](docs/) | Руководства, правила участия, сведения о безопасности и статус выпуска. |
-| [`releases/`](releases/) | Информация и манифесты сборок; опубликованные файлы скачиваются через GitHub Releases. |
-| [`LICENSES/`](LICENSES/) | Тексты лицензий и уведомления для включённых компонентов. |
-| [`README.md`](README.md) | Описание проекта и инструкция запуска. |
-| [`LICENSE`](LICENSE) и [`NOTICE`](NOTICE) | Лицензия проекта и сопутствующие уведомления. |
-| [`PRIVACY.md`](PRIVACY.md), [`TERMS.md`](TERMS.md), [`SECURITY.md`](SECURITY.md) | Информация о конфиденциальности, использовании и безопасности. |
-| [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) | Уведомления о сторонних компонентах и материалах. |
-| [`.gitignore`](.gitignore) | Файлы, которые Git обычно исключает из репозитория. |
-
-### Документы проекта
-
-- [Как участвовать и правила репозитория](docs/CONTRIBUTING.md)
-- [Безопасность и сообщения об уязвимостях](SECURITY.md) — проверенный закрытый канал пока не настроен.
-- [Использование и лицензии](TERMS.md) · [Уведомления о сторонних компонентах](THIRD-PARTY-NOTICES.md)
-- [Статус выпуска](docs/RELEASE-STATUS.md) · [Командная строка](docs/CLI.md)
+| [`source/`](source/) | Исходники приложения, тесты и скрипты сборки. Кандидат **1.5.0** находится в `source/onlyone-40421c4/`. |
+| [`docs/`](docs/) | Руководства, контракты провайдеров, правила участия, безопасность и статус выпуска. |
+| [`releases/`](releases/) | Манифесты кандидатов и заметки к выпуску; готовые сборки скачиваются через GitHub Releases. |
+| [`LICENSES/`](LICENSES/) | Тексты лицензий для npm, шрифтов, встроенных библиотек и Rust-крейтов. |
+| [`.github/workflows/`](.github/workflows/) | Двухэтапная сборка Windows с обязательным одобрением хэшей Rust-помощников. |
+| [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) | Полная ведомость сторонних компонентов и зависимостей (npm + Rust). |
 
 Исходный код проекта распространяется по [Apache License 2.0](LICENSE) там, где эта лицензия применима. Для сторонних материалов действуют собственные лицензии и уведомления.

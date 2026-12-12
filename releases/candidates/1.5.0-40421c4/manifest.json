@@ -1,0 +1,37 @@
+{
+  "version": "1.5.0",
+  "revision": "40421c49cc2db4d2161ef748ebfab0841f04f261",
+  "tree": "44e90a6e2d116f4f9a69742b4cefa0a77006af48",
+  "status": "candidate-source-verified",
+  "published": false,
+  "installerBuilt": false,
+  "signature": "unsigned",
+  "export": {
+    "dir": "source/onlyone-40421c4",
+    "manifest": "source/onlyone-40421c4.manifest.json",
+    "manifestSha256": "e6e8eb28a53885b336f14f489b67dab6b648706fb14bc354991ae481e32095f3",
+    "files": 1264,
+    "excluded": 57,
+    "bytes": 18089050,
+    "verifyProblems": 0
+  },
+  "scan": {
+    "report": "source/evidence-1.5.0/source-scan.json",
+    "blocking": false,
+    "blockCount": 0,
+    "reviewCount": 488
+  },
+  "checks": {
+    "electronSmoke": "255/255 pass, 0 failed, 0 skipped",
+    "targetedNodeSuites": "16/16 exit 0",
+    "fullNpmTest": "pending",
+    "windowsCiBuild": "pending",
+    "cleanVmUpgradeFrom1_3_43": "pending"
+  },
+  "openItems": [
+    "Run two-job Windows CI (attest-rust-only -> package-approved with windows-release-approval)",
+    "Run full npm test on final revision",
+    "Test clean install, upgrade from v1.3.43, post-upgrade save and rollback on isolated Windows VM",
+    "Confirm provenance for resources/1code.ico, resources/1code-icon.png and src/renderer/vendor/marked.min.js"
+  ]
+}

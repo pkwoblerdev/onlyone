@@ -1,0 +1,286 @@
+name: Windows Release Build (1.5.0 Attested Rust + Approved Packaging)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "attest-rust-only: build & publish Rust SHA-256 for review | package-approved: require approved pins and package"
+        required: true
+        default: attest-rust-only
+        type: choice
+        options:
+          - attest-rust-only
+          - package-approved
+      channel:
+        description: Build channel (stable or experimental)
+        required: true
+        default: stable
+        type: choice
+        options:
+          - stable
+          - experimental
+      source_dir:
+        description: Source export directory inside this repository
+        required: true
+        default: source/onlyone-40421c4
+        type: string
+      feed_url:
+        description: Optional custom generic update feed URL (required to emit experimental.yml for experimental builds)
+        required: false
+        default: ''
+        type: string
+      approved_fs_sha256:
+        description: Required for package-approved — 64-hex SHA-256 of onlyone-fs.exe approved from an independent Rust attestation run
+        required: false
+        default: ''
+        type: string
+      approved_sandbox_sha256:
+        description: Required for package-approved — 64-hex SHA-256 of onlyone-sandbox.exe approved from an independent Rust attestation run
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+    working-directory: ${{ inputs.source_dir }}
+
+jobs:
+  build-rust-helpers:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      fs_sha256: ${{ steps.hashes.outputs.fs_sha256 }}
+      sandbox_sha256: ${{ steps.hashes.outputs.sandbox_sha256 }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build locked Rust sidecar helpers
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          function Invoke-Checked([string]$Exe, [string[]]$CmdArgs) {
+            & $Exe @CmdArgs
+            if ($LASTEXITCODE -ne 0) { throw "$Exe $($CmdArgs -join ' ') failed with exit code $LASTEXITCODE" }
+          }
+          Invoke-Checked 'cargo' @('build', '--release', '--locked', '--manifest-path', 'tools/rust/onlyone-fs/Cargo.toml')
+          Invoke-Checked 'cargo' @('build', '--release', '--locked', '--manifest-path', 'tools/rust/onlyone-sandbox/Cargo.toml')
+
+      - name: Record independent SHA-256 outputs
+        id: hashes
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $fsExe = 'tools/rust/onlyone-fs/target/release/onlyone-fs.exe'
+          $sbExe = 'tools/rust/onlyone-sandbox/target/release/onlyone-sandbox.exe'
+          $fsHash = (Get-FileHash $fsExe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sbHash = (Get-FileHash $sbExe -Algorithm SHA256).Hash.ToLowerInvariant()
+
+          "fs_sha256=$fsHash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "sandbox_sha256=$sbHash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          New-Item -ItemType Directory -Force -Path rust-out | Out-Null
+          Copy-Item $fsExe rust-out/onlyone-fs.exe
+          Copy-Item $sbExe rust-out/onlyone-sandbox.exe
+          @(
+            "$fsHash  onlyone-fs.exe"
+            "$sbHash  onlyone-sandbox.exe"
+          ) | Set-Content -Path rust-out/rust-helpers.sha256 -Encoding ascii
+          Get-Content rust-out/rust-helpers.sha256
+
+      - name: Upload independently built Rust helpers
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-helpers-${{ github.sha }}
+          retention-days: 14
+          path: |
+            ${{ inputs.source_dir }}/rust-out/onlyone-fs.exe
+            ${{ inputs.source_dir }}/rust-out/onlyone-sandbox.exe
+            ${{ inputs.source_dir }}/rust-out/rust-helpers.sha256
+
+  package-windows:
+    if: ${{ inputs.mode == 'package-approved' }}
+    needs: build-rust-helpers
+    environment: windows-release-approval
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      ONLYONE_FS_SHA256: ${{ inputs.approved_fs_sha256 }}
+      ONLYONE_SANDBOX_SHA256: ${{ inputs.approved_sandbox_sha256 }}
+      JOB1_FS_SHA256: ${{ needs.build-rust-helpers.outputs.fs_sha256 }}
+      JOB1_SANDBOX_SHA256: ${{ needs.build-rust-helpers.outputs.sandbox_sha256 }}
+      ONECODE_FEED_URL: ${{ inputs.feed_url }}
+    steps:
+      - name: Enforce mandatory approved Rust SHA-256 pins
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hex64 = '^[0-9a-f]{64}$'
+          $expFs = "$env:ONLYONE_FS_SHA256".Trim().ToLowerInvariant()
+          $expSb = "$env:ONLYONE_SANDBOX_SHA256".Trim().ToLowerInvariant()
+          $jobFs = "$env:JOB1_FS_SHA256".Trim().ToLowerInvariant()
+          $jobSb = "$env:JOB1_SANDBOX_SHA256".Trim().ToLowerInvariant()
+          if ($expFs -notmatch $hex64) {
+            throw 'approved_fs_sha256 is required (64-hex SHA-256 from an approved attest-rust-only run).'
+          }
+          if ($expSb -notmatch $hex64) {
+            throw 'approved_sandbox_sha256 is required (64-hex SHA-256 from an approved attest-rust-only run).'
+          }
+          if ($expFs -ne $jobFs) {
+            throw "Approved onlyone-fs.exe SHA-256 ($expFs) does not match independent Job 1 build ($jobFs)."
+          }
+          if ($expSb -ne $jobSb) {
+            throw "Approved onlyone-sandbox.exe SHA-256 ($expSb) does not match independent Job 1 build ($jobSb)."
+          }
+          Write-Host "Verified approved pins match independent Job 1 Rust build."
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ${{ inputs.source_dir }}/package-lock.json
+
+      - name: Download attested Rust helpers from Job 1
+        uses: actions/download-artifact@v4
+        with:
+          name: rust-helpers-${{ github.sha }}
+          path: ${{ inputs.source_dir }}/rust-in
+
+      - name: Place Rust helpers into expected release paths
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path tools/rust/onlyone-fs/target/release | Out-Null
+          New-Item -ItemType Directory -Force -Path tools/rust/onlyone-sandbox/target/release | Out-Null
+          Copy-Item rust-in/onlyone-fs.exe tools/rust/onlyone-fs/target/release/onlyone-fs.exe -Force
+          Copy-Item rust-in/onlyone-sandbox.exe tools/rust/onlyone-sandbox/target/release/onlyone-sandbox.exe -Force
+
+      - name: Install locked npm dependencies
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm ci
+          if ($LASTEXITCODE -ne 0) { throw "npm ci failed with exit code $LASTEXITCODE" }
+
+      - name: Verify approved Rust binaries and core packaging invariants (fail-fast)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          function Invoke-Checked([string]$Exe, [string[]]$CmdArgs) {
+            & $Exe @CmdArgs
+            if ($LASTEXITCODE -ne 0) { throw "$Exe $($CmdArgs -join ' ') failed with exit code $LASTEXITCODE" }
+          }
+          $checks = @(
+            'scripts/verify-rust-binaries.cjs',
+            'tests/test-verify-rust-binaries.cjs',
+            'tests/test-profile-dir-migration.cjs',
+            'tests/test-rename.cjs',
+            'tests/test-build-integrity.cjs',
+            'tests/test-project-map.cjs',
+            'tests/test-suite-hygiene.cjs',
+            'tests/test-windows-release-workflow.cjs'
+          )
+          foreach ($script in $checks) {
+            Write-Host "=== RUN $script ==="
+            Invoke-Checked 'node' @($script)
+          }
+
+      - name: Build Windows NSIS installer and portable executable (output -> release/)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          node scripts/build-channel.cjs "${{ inputs.channel }}"
+          if ($LASTEXITCODE -ne 0) { throw "build-channel.cjs failed with exit code $LASTEXITCODE" }
+
+      - name: Verify app.asar, packaged Rust pins, portable ZIP, update manifest SHA-512 & SHA-256 sums
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          function Invoke-Checked([string]$Exe, [string[]]$CmdArgs) {
+            & $Exe @CmdArgs
+            if ($LASTEXITCODE -ne 0) { throw "$Exe $($CmdArgs -join ' ') failed with exit code $LASTEXITCODE" }
+          }
+
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $ver = $pkg.version
+          $isExp = "${{ inputs.channel }}" -eq "experimental"
+          $prefix = if ($isExp) { "onlyone-experimental" } else { "onlyone" }
+
+          $appOutDir = "release/win-unpacked"
+          $asarPath = "$appOutDir/resources/app.asar"
+          $setupExe = "release/$prefix-Setup-$ver.exe"
+          $blockmap = "$setupExe.blockmap"
+          $portableExe = "release/$prefix-$ver-portable.exe"
+          $portableZip = "release/$prefix-$ver-portable-windows.zip"
+          $yml = if ($isExp) { "release/experimental.yml" } else { "release/latest.yml" }
+
+          if (-not (Test-Path $asarPath)) { throw "Missing packaged app.asar: $asarPath" }
+          if (-not (Test-Path $setupExe)) { throw "Missing setup executable: $setupExe" }
+          if (-not (Test-Path $portableExe)) { throw "Missing portable executable: $portableExe" }
+
+          Invoke-Checked 'node' @('scripts/verify-packaged-runtime-dependencies.cjs', $asarPath)
+
+          @'
+          const { verifyPackagedRustBinaries } = require('./scripts/verify-rust-binaries.cjs')
+          const errors = verifyPackagedRustBinaries(process.argv[2])
+          if (errors.length) {
+            console.error(errors.join('\n'))
+            process.exit(1)
+          }
+          console.log('ok packaged Rust helpers verified against approved SHA-256 pins')
+          '@ | node - $appOutDir
+          if ($LASTEXITCODE -ne 0) { throw "verifyPackagedRustBinaries failed with exit code $LASTEXITCODE" }
+
+          Compress-Archive -Path $portableExe -DestinationPath $portableZip -Force
+
+          $expectYml = (-not $isExp) -or [bool]$env:ONECODE_FEED_URL
+          if ($expectYml -and -not (Test-Path $yml)) {
+            throw "Missing update manifest: $yml"
+          }
+
+          @'
+          const crypto = require('node:crypto')
+          const fs = require('node:fs')
+          const [setupPath, blockmapPath, portablePath, zipPath, ymlPath, expectYmlStr] = process.argv.slice(2)
+          const expectYml = expectYmlStr === 'true'
+          if (expectYml) {
+            const setupBytes = fs.readFileSync(setupPath)
+            const sha512 = crypto.createHash('sha512').update(setupBytes).digest('base64')
+            const ymlText = fs.readFileSync(ymlPath, 'utf8')
+            if (!ymlText.includes(sha512)) {
+              throw new Error(`SHA-512 mismatch between ${setupPath} and ${ymlPath}`)
+            }
+            console.log(`ok ${ymlPath} SHA-512 matches ${setupPath}`)
+          } else {
+            console.log('note: experimental build without ONECODE_FEED_URL — no experimental.yml emitted (expected)')
+          }
+          const files = [setupPath, blockmapPath, portablePath, zipPath]
+          if (expectYml && fs.existsSync(ymlPath)) files.push(ymlPath)
+          const lines = files
+            .filter(p => fs.existsSync(p))
+            .map(p => `${crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')}  ${p.replace(/^release\//, '')}`)
+          fs.writeFileSync('release/SHA256SUMS.txt', lines.join('\n') + '\n', 'utf8')
+          console.log('Wrote release/SHA256SUMS.txt:\n' + lines.join('\n'))
+          '@ | node - $setupExe $blockmap $portableExe $portableZip $yml ($expectYml.ToString().ToLowerInvariant())
+          if ($LASTEXITCODE -ne 0) { throw "checksum verification failed with exit code $LASTEXITCODE" }
+
+      - name: Upload verified build artifacts (manual release approval required)
+        uses: actions/upload-artifact@v4
+        with:
+          name: onlyone-windows-${{ inputs.channel }}-${{ github.sha }}
+          retention-days: 14
+          path: |
+            ${{ inputs.source_dir }}/release/onlyone*-Setup-*.exe
+            ${{ inputs.source_dir }}/release/onlyone*-Setup-*.exe.blockmap
+            ${{ inputs.source_dir }}/release/onlyone*-*-portable-windows.zip
+            ${{ inputs.source_dir }}/release/latest.yml
+            ${{ inputs.source_dir }}/release/experimental.yml
+            ${{ inputs.source_dir }}/release/SHA256SUMS.txt
