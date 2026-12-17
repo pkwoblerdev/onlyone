@@ -1,114 +1,125 @@
 # onlyone
 
-**onlyone** is a Windows workspace for working on software with AI. Open a project, give an agent a task, and review the files and commands involved in its work.
+[**Download for Windows**](https://github.com/pkwoblerdev/onlyone/releases/latest) · [All releases](https://github.com/pkwoblerdev/onlyone/releases) · [Report an issue](https://github.com/pkwoblerdev/onlyone/issues/new) · [Русский](#русский) [![GitHub stars](https://img.shields.io/github/stars/pkwoblerdev/onlyone?style=flat&color=e99360)](https://github.com/pkwoblerdev/onlyone#top)
 
-[Русская версия](#русский) · [Contributing](docs/CONTRIBUTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [License](LICENSE)
+onlyone is a Windows app for working on code with AI agents. Open a project folder, choose a model and ask the agent to trace a bug. You can inspect the files it reads, decide which commands it can run and review its edits.
 
-## What you can do
+[![onlyone 1.6 beta shows how to keep a catalog filter in the URL](docs/tour/en-chat.webp)](docs/tour/screens/en-chat.png)
 
-- Work with an adaptive coding agent (`thin` / `balanced` / `guided` profiles), prompt-cache stability, sandboxed `Code Mode RW` with atomic rollback, and structured change review.
-- Use the **Design** workspace for interfaces and live previews, plus **Desk**, **Mods** (reusable UI blocks and templates), and optional **Plugins**.
-- Run supported tasks from the Windows command line; see the [CLI guide](docs/CLI.md).
-- Connect configured external AI services and MCP tools with encrypted local credential storage and verified per-attempt token accounting.
-- Work in Russian or English and choose a light or dark theme.
+*Preview of [1.6.0-beta](#a-look-at-16) with sample data. The current release is [1.5.0](https://github.com/pkwoblerdev/onlyone/releases/tag/v1.5.0).*
 
-Available capabilities depend on the selected service, permissions and settings. External services can have separate requirements, limits and charges.
+## Get started with 1.5
 
-## Project development
+Download the [Windows installer](https://github.com/pkwoblerdev/onlyone/releases/download/v1.5.0/onlyone-Setup-1.5.0.exe) for automatic updates, or extract the [portable ZIP](https://github.com/pkwoblerdev/onlyone/releases/download/v1.5.0/onlyone-1.5.0-portable-windows.zip) and run the EXE inside. Portable builds update manually. The [1.5.0 release notes](https://github.com/pkwoblerdev/onlyone/releases/tag/v1.5.0) cover installation and the Windows warning about unsigned builds.
 
-onlyone is actively developed. Our priorities include stability, local data durability, lower token overhead, security and clear verification boundaries. Update delivery through GitHub Releases is included for installed Windows builds; code signing and clean-VM cross-version upgrade verification remain part of the release gate.
+In Settings, open Providers and keys. Add your provider, select a model and open a project folder. Try a question that leaves your files untouched.
 
-Feedback, issue reports and contributions help shape the project. Please read the [contribution guide](docs/CONTRIBUTING.md) before opening a pull request.
+> Find where this project reads its configuration. Show me the file paths and explain which settings take priority. Don’t change anything.
 
-## Download
+Use Design to preview an interface before you build it. Once you start editing, run tests in the background and follow the log. In Code Mode, if one edit in a batch fails, onlyone rolls back the file changes in that batch. [See the Windows CLI guide](docs/CLI.md) to run a task from PowerShell.
 
-Installers and portable builds, when published, appear in [Releases](https://github.com/pkwoblerdev/onlyone/releases). Executable files are built via Windows CI and uploaded separately; they are not committed to the Git source tree.
+If a model needs more guidance, you can switch between `thin`, `balanced` and `guided` in Settings. When a provider doesn’t report token usage, onlyone marks it as unconfirmed.
 
-Version **1.5.0** (`40421c4`) is currently staged as a source candidate awaiting independent Windows CI packaging (`attest-rust-only` → `package-approved`) and clean-Windows upgrade/rollback testing from `v1.3.43`. See the [release status](docs/RELEASE-STATUS.md) and [GitHub updates guide](docs/GITHUB-UPDATES.md).
+## A look at 1.6
 
-## Running from source
+The beta is still in development. Click any panel to see the full app window. The chats and measurements are examples.
 
-Install Node.js 24+ and npm, open PowerShell in the repository root, and run:
+[![The Atlas project plan shows two completed steps, the current step and the chat’s token usage](docs/tour/en-plan.webp)](docs/tour/screens/en-chat.png)
+
+The catalog used to lose its color filter on reload. Now the URL includes the selected color. The next step is to check the browser’s Back button. The [project plan](docs/tour/screens/en-projects.png) stays beside the chat, and the context panel shows how much room the model has left.
+
+[![Two chats open side by side, one about catalog filters and one about search latency](docs/tour/en-split.webp)](docs/tour/screens/en-split.png)
+
+Keep the code open on the left while you look at search performance on the right. When you switch chats, your draft, quoted text and pending attachments stay with the conversation where you left them.
+
+[![Desk shows a search latency chart beside the CSV measurements](docs/tour/en-desk.webp)](docs/tour/screens/en-desk.png)
+
+On Desk, compare the curves with the numbers behind them. Select `JSON` to inspect the chart data or `CSV` to see the raw rows. The example compares a full scan with an index on the same catalog.
+
+[![The Extensions tab lists available MCP connections](docs/tour/en-mcp.webp)](docs/tour/screens/en-mcp-light.png)
+
+Open Extensions to find skills, plugins and MCP servers. MCP lets an agent use tools from services you connect. Choose “Set up” next to a service to see what it needs.
+
+## Your data
+
+onlyone stores your profile in `%APPDATA%\onlyone` and can migrate an older `%APPDATA%\1code` profile. Back up your profile and projects before upgrading. An external provider may receive your prompt, chat context and relevant project files. Each service sets its own limits and prices. [Privacy](PRIVACY.md) · [Provider details](docs/PROVIDER-CONTRACTS.md) · [Updates](docs/GITHUB-UPDATES.md)
+
+## Run 1.5 from source
+
+With Node.js 24 or later and npm installed, run these commands in PowerShell.
 
 ```powershell
-cd source/onlyone-40421c4
+git clone https://github.com/pkwoblerdev/onlyone.git
+cd onlyone/source/onlyone-40421c4
 npm ci
 npm run dev
 ```
 
-To run the test suite from the same folder, use `npm test`. Some checks open Electron windows and require a Windows desktop session. A skipped test is never treated as passed.
+Run `npm test` in the same folder. Some tests open Electron windows and require a Windows desktop session. [Source snapshots](source/) · [Build workflow](.github/workflows/) · [Release records](releases/) · [Contributing](docs/CONTRIBUTING.md)
 
-## How the app handles your data
+If onlyone helped you solve a problem, [give the project a star](https://github.com/pkwoblerdev/onlyone#top). To [report a bug](https://github.com/pkwoblerdev/onlyone/issues/new), include the version and steps to reproduce it. Keep keys, private files and sensitive vulnerability details out of public issues. Read the [security policy](SECURITY.md) first.
 
-The application runs locally on your computer (`%APPDATA%\onlyone`, migrating legacy `%APPDATA%\1code` profiles safely without deleting data). When you use an external AI provider, your request, conversation context and relevant project content may be sent to that service. Review actions, protect credentials and keep backups. See [PRIVACY.md](PRIVACY.md) for details.
+The project source uses the [Apache License 2.0](LICENSE) where applicable. [Notice](NOTICE) · [Terms](TERMS.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Licenses](LICENSES/)
 
-## Repository structure
-
-| Path | Contents |
-| --- | --- |
-| [`source/`](source/) | Application source, tests and build scripts. The **1.5.0** candidate is in `source/onlyone-40421c4/`. |
-| [`docs/`](docs/) | Guides, provider contracts, contribution rules, security information and release status. |
-| [`releases/`](releases/) | Candidate metadata and release notes; download published binaries from GitHub Releases. |
-| [`LICENSES/`](LICENSES/) | License texts and notices for included npm, font, vendor and Rust components. |
-| [`.github/workflows/`](.github/workflows/) | Two-job Windows release build workflow with mandatory Rust SHA-256 approval. |
-| [`README.md`](README.md) | Project overview and setup instructions. |
-| [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) | Project license (`Apache-2.0`) and accompanying notices. |
-| [`PRIVACY.md`](PRIVACY.md), [`TERMS.md`](TERMS.md), [`SECURITY.md`](SECURITY.md) | Privacy, usage and security information. |
-| [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) | Complete third-party notices including desktop npm packages and locked Rust crates. |
-
-## Project documents
-
-- [Contributing and repository rules](docs/CONTRIBUTING.md)
-- [Security and vulnerability reporting](SECURITY.md)
-- [Usage and licenses](TERMS.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
-- [Release status](docs/RELEASE-STATUS.md) · [Provider contracts](docs/PROVIDER-CONTRACTS.md) · [Command-line guide](docs/CLI.md)
-
-The project source is available under the [Apache License 2.0](LICENSE), where applicable. Third-party materials retain their own notices and licenses.
-
----
-
-<a id="русский"></a>
 ## Русский
 
-**onlyone** — настольное рабочее пространство для Windows, которое помогает работать над программами с ИИ. Откройте папку проекта, поставьте агенту задачу и проверяйте файлы и команды, с которыми он работает.
+[**Скачать для Windows**](https://github.com/pkwoblerdev/onlyone/releases/latest) · [Все версии](https://github.com/pkwoblerdev/onlyone/releases) · [Сообщить об ошибке](https://github.com/pkwoblerdev/onlyone/issues/new) · [English](#onlyone)
 
-### Возможности
+В onlyone вы работаете над кодом вместе с ИИ-агентом. Откройте папку проекта в Windows, выберите модель и попросите найти причину ошибки. Вы увидите, какие файлы агент читает, сможете ограничить запуск команд и проверить правки.
 
-- Адаптивный агентный цикл (профили `thin` / `balanced` / `guided`), стабильный префиксный кэш, песочница `Code Mode RW` с атомарным откатом и обзор изменений.
-- Пространство **Design** для интерфейсов и живого предпросмотра, а также **Desk**, **Mods** (блоки и шаблоны) и опциональные **Plugins**.
-- Задачи через командную строку Windows — подробнее в [руководстве CLI](docs/CLI.md).
-- Подключение внешних ИИ-провайдеров и инструментов MCP с локальным шифрованием данных и честным попопыточным учётом токенов.
-- Русский и английский языки, светлая и тёмная темы.
+[![В чате onlyone 1.6 агент показывает, как сохранить фильтр каталога в ссылке](docs/tour/en-chat.webp)](docs/tour/screens/en-chat.png)
 
-Доступные возможности зависят от выбранного сервиса, разрешений и настроек. У внешних сервисов могут быть свои условия, ограничения и стоимость.
+*На снимке [1.6.0-beta](#что-готовим-к-версии-16) с учебными данными. Сейчас можно скачать [версию 1.5.0](https://github.com/pkwoblerdev/onlyone/releases/tag/v1.5.0).*
 
-### Скачать
+### Как начать работу в версии 1.5
 
-Установщик и portable-версия после публикации находятся в разделе [Releases](https://github.com/pkwoblerdev/onlyone/releases). Исполняемые файлы не хранятся в Git-репозитории.
+Для автоматических обновлений скачайте [установщик для Windows](https://github.com/pkwoblerdev/onlyone/releases/download/v1.5.0/onlyone-Setup-1.5.0.exe). Если хотите обойтись без установки, распакуйте [ZIP-архив с переносной версией](https://github.com/pkwoblerdev/onlyone/releases/download/v1.5.0/onlyone-1.5.0-portable-windows.zip) и запустите EXE. Эту версию нужно обновлять вручную. У сборок пока нет цифровой подписи, поэтому Windows может показать предупреждение. Подробнее в [описании выпуска 1.5.0](https://github.com/pkwoblerdev/onlyone/releases/tag/v1.5.0).
 
-Версия **1.5.0** (`40421c4`) подготовлена как чистый исходный кандидат перед защищённой сборкой в Windows CI (`attest-rust-only` → `package-approved`) и проверкой установки/обновления с `v1.3.43` и отката на чистой Windows. Подробности и ограничения — в [статусе выпуска](docs/RELEASE-STATUS.md) и [инструкции по обновлениям](docs/GITHUB-UPDATES.md).
+В настройках найдите раздел «Провайдеры и ключи». Подключите провайдера, выберите модель и откройте папку проекта. Для начала дайте агенту задачу, которая не требует правок.
 
-### Запуск из исходников
+> Найди, откуда проект читает настройки. Покажи пути к файлам и объясни, какие значения имеют приоритет. Ничего не меняй.
 
-Установите Node.js 24+ и npm, откройте PowerShell в корне репозитория и выполните:
+В разделе «Дизайн» можно посмотреть макет будущего интерфейса. Когда дойдёте до кода, запустите тесты в фоне и следите за выводом команд. Если агент в режиме Code Mode меняет сразу несколько файлов и одна из правок не проходит, onlyone отменяет всю группу правок. Задачи можно запускать и [из PowerShell](docs/CLI.md).
+
+В настройках можно выбрать, насколько подробные инструкции получит модель. Для этого есть три режима `thin`, `balanced` и `guided`. Если провайдер не сообщил расход токенов, onlyone пометит его как неподтверждённый.
+
+### Что готовим к версии 1.6
+
+Мы ещё работаем над бета-версией. Нажмите на панель, чтобы увидеть окно целиком. Переписку и замеры мы подготовили для примера.
+
+[![В плане проекта Atlas выполнены два шага из четырёх. Ниже видно, сколько места осталось в контексте модели](docs/tour/en-plan.webp)](docs/tour/screens/en-chat.png)
+
+После обновления страницы в каталоге сбрасывался фильтр по цвету. Цвет уже добавили в ссылку. Теперь нужно проверить, как работает кнопка «Назад». Текущий шаг [плана проекта](docs/tour/screens/en-projects.png) виден рядом с чатом. Под ним можно посмотреть, сколько токенов ещё доступно модели.
+
+[![В левом чате обсуждают фильтры каталога, в правом сравнивают скорость поиска](docs/tour/en-split.webp)](docs/tour/screens/en-split.png)
+
+Оставьте код фильтра слева, а справа откройте замеры скорости поиска. У каждого чата свой черновик. Если переключиться на другой разговор, цитата и файлы останутся в том чате, где вы их прикрепили.
+
+[![На доске Desk график времени поиска стоит рядом с таблицей замеров](docs/tour/en-desk.webp)](docs/tour/screens/en-desk.png)
+
+На доске Desk можно сверить график с таблицей. В примере видно, как меняется время поиска по мере роста каталога. Оранжевым отмечено время перебора всех товаров, зелёным выделен поиск по индексу. Кнопки JSON и CSV открывают исходные данные.
+
+[![Список подключений MCP в разделе «Расширения»](docs/tour/en-mcp.webp)](docs/tour/screens/en-mcp-light.png)
+
+В «Расширениях» собраны навыки, плагины и серверы MCP. Через MCP агент может работать с инструментами подключённых сервисов. Выберите сервис и нажмите «Настроить», чтобы узнать, что потребуется для подключения.
+
+### Где хранятся данные
+
+onlyone хранит профиль в `%APPDATA%\onlyone` и может перенести старый профиль из `%APPDATA%\1code`. Перед обновлением сделайте резервную копию профиля и проектов. Если вы выбрали внешнего провайдера, он может получить запрос, часть переписки и нужные для задачи файлы. У каждого сервиса свои тарифы и ограничения. [Конфиденциальность](PRIVACY.md) · [Провайдеры](docs/PROVIDER-CONTRACTS.md) · [Обновления](docs/GITHUB-UPDATES.md)
+
+### Запуск версии 1.5 из исходников
+
+Понадобятся Node.js версии 24 или новее и npm. Выполните в PowerShell следующие команды.
 
 ```powershell
-cd source/onlyone-40421c4
+git clone https://github.com/pkwoblerdev/onlyone.git
+cd onlyone/source/onlyone-40421c4
 npm ci
 npm run dev
 ```
 
-Для запуска тестов в этой же папке используйте `npm test`. Некоторые проверки открывают окна Electron и требуют сеанс Windows. Пропущенный тест не считается пройденным.
+В той же папке запустите `npm test`. Часть тестов открывает окна Electron, поэтому нужен сеанс Windows с рабочим столом. [Исходники](source/) · [Сборка](.github/workflows/) · [История выпусков](releases/) · [Как внести изменения](docs/CONTRIBUTING.md)
 
-### Структура репозитория
+Если onlyone помог вам решить задачу, [поставьте звезду на GitHub](https://github.com/pkwoblerdev/onlyone#top). В [сообщении об ошибке](https://github.com/pkwoblerdev/onlyone/issues/new) укажите версию и опишите, как повторить сбой. Не публикуйте ключи, личные файлы и подробности уязвимостей. Сначала прочитайте [правила безопасности](SECURITY.md).
 
-| Путь | Что внутри |
-| --- | --- |
-| [`source/`](source/) | Исходники приложения, тесты и скрипты сборки. Кандидат **1.5.0** находится в `source/onlyone-40421c4/`. |
-| [`docs/`](docs/) | Руководства, контракты провайдеров, правила участия, безопасность и статус выпуска. |
-| [`releases/`](releases/) | Манифесты кандидатов и заметки к выпуску; готовые сборки скачиваются через GitHub Releases. |
-| [`LICENSES/`](LICENSES/) | Тексты лицензий для npm, шрифтов, встроенных библиотек и Rust-крейтов. |
-| [`.github/workflows/`](.github/workflows/) | Двухэтапная сборка Windows с обязательным одобрением хэшей Rust-помощников. |
-| [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) | Полная ведомость сторонних компонентов и зависимостей (npm + Rust). |
-
-Исходный код проекта распространяется по [Apache License 2.0](LICENSE) там, где эта лицензия применима. Для сторонних материалов действуют собственные лицензии и уведомления.
+На исходный код проекта распространяется [лицензия Apache 2.0](LICENSE) там, где она применима. [Авторские права](NOTICE) · [Условия использования](TERMS.md) · [Сторонние компоненты](THIRD-PARTY-NOTICES.md) · [Лицензии](LICENSES/)
