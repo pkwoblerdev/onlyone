@@ -1,12 +1,37 @@
-# onlyone
+<p align="center">
+  <img src="docs/header/spark.svg" width="560" alt="">
+</p>
 
-[**Download for Windows**](https://github.com/pkwoblerdev/onlyone/releases/latest) · [All releases](https://github.com/pkwoblerdev/onlyone/releases) · [Report an issue](https://github.com/pkwoblerdev/onlyone/issues/new) · [Русский](#русский) [![GitHub stars](https://img.shields.io/github/stars/pkwoblerdev/onlyone?style=flat&color=e99360)](https://github.com/pkwoblerdev/onlyone#top)
+<h1 align="center">onlyone</h1>
 
-onlyone is a Windows app for working on code with AI agents. Open a project folder, choose a model and ask the agent to trace a bug. You can inspect the files it reads, decide which commands it can run and review its edits.
+<p align="center">
+  <strong>An AI coding workspace for Windows.</strong>
+</p>
+
+<p align="center">
+  Ask an agent to track down a bug in your project.<br>You decide which commands can run and review every edit.
+</p>
+
+<p align="center">
+  <a href="https://github.com/pkwoblerdev/onlyone/stargazers"><img src="https://img.shields.io/github/stars/pkwoblerdev/onlyone?style=flat&amp;logo=github&amp;logoColor=white&amp;label=Stars&amp;labelColor=303640&amp;color=f39868" height="18" alt="GitHub stars"></a>
+  <a href="https://github.com/pkwoblerdev/onlyone/releases/latest"><img src="https://img.shields.io/github/v/release/pkwoblerdev/onlyone?style=flat&amp;label=Release&amp;labelColor=303640&amp;color=89d4bb" height="18" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-a6c6fa?style=flat&amp;labelColor=303640" height="18" alt="Apache 2.0"></a>
+</p>
+
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="#русский">Русский</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/pkwoblerdev/onlyone/releases/latest"><img src="docs/header/download.svg" width="198" height="38" alt="Download for Windows"></a>
+  <a href="https://github.com/pkwoblerdev/onlyone/releases"><img src="docs/header/releases.svg" width="110" height="38" alt="Releases"></a>&nbsp;<a href="https://github.com/pkwoblerdev/onlyone/issues/new"><img src="docs/header/issue.svg" width="130" height="38" alt="Report issue"></a>
+</p>
 
 [![onlyone 1.6 beta shows how to keep a catalog filter in the URL](docs/tour/en-chat.webp)](docs/tour/screens/en-chat.png)
 
-*Preview of [1.6.0-beta](#a-look-at-16) with sample data. The current release is [1.5.0](https://github.com/pkwoblerdev/onlyone/releases/tag/v1.5.0).*
+<p align="center">
+  <sub><a href="#a-look-at-16">1.6.0-beta</a> preview with sample data. The current release is <a href="https://github.com/pkwoblerdev/onlyone/releases/tag/v1.5.0">1.5.0</a>.</sub>
+</p>
 
 ## Get started with 1.5
 
@@ -61,15 +86,34 @@ If onlyone helped you solve a problem, [give the project a star](https://github.
 
 The project source uses the [Apache License 2.0](LICENSE) where applicable. [Notice](NOTICE) · [Terms](TERMS.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Licenses](LICENSES/)
 
-## Русский
+<p align="center">
+  <img src="docs/header/spark.svg" width="400" alt="">
+</p>
 
-[**Скачать для Windows**](https://github.com/pkwoblerdev/onlyone/releases/latest) · [Все версии](https://github.com/pkwoblerdev/onlyone/releases) · [Сообщить об ошибке](https://github.com/pkwoblerdev/onlyone/issues/new) · [English](#onlyone)
+<h2 align="center">Русский</h2>
 
-В onlyone вы работаете над кодом вместе с ИИ-агентом. Откройте папку проекта в Windows, выберите модель и попросите найти причину ошибки. Вы увидите, какие файлы агент читает, сможете ограничить запуск команд и проверить правки.
+<p align="center">
+  <strong>Пишите код с ИИ-агентом в Windows.</strong>
+</p>
+
+<p align="center">
+  Откройте проект и попросите агента найти причину ошибки.<br>Вы решаете, какие команды разрешить, и видите каждую правку.
+</p>
+
+<p align="center">
+  <a href="#onlyone">English</a> &nbsp;·&nbsp; <strong>Русский</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/pkwoblerdev/onlyone/releases/latest"><strong>Скачать для Windows</strong></a><br>
+  <a href="https://github.com/pkwoblerdev/onlyone/releases">Все версии</a>&nbsp; · &nbsp;<a href="https://github.com/pkwoblerdev/onlyone/issues/new">Сообщить об ошибке</a>
+</p>
 
 [![В чате onlyone 1.6 агент показывает, как сохранить фильтр каталога в ссылке](docs/tour/en-chat.webp)](docs/tour/screens/en-chat.png)
 
-*На снимке [1.6.0-beta](#что-готовим-к-версии-16) с учебными данными. Сейчас можно скачать [версию 1.5.0](https://github.com/pkwoblerdev/onlyone/releases/tag/v1.5.0).*
+<p align="center">
+  <sub>На снимке <a href="#что-готовим-к-версии-16">1.6.0-beta</a> с учебными данными. Для скачивания доступна <a href="https://github.com/pkwoblerdev/onlyone/releases/tag/v1.5.0">версия 1.5.0</a>.</sub>
+</p>
 
 ### Как начать работу в версии 1.5
 
